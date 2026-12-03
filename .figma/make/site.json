@@ -1,0 +1,10 @@
+{
+  "description": "An AI-powered aquaculture and financial guide for fish farmers in Bangladesh, helping plan ponds, monitor fish health, manage costs, and improve harvests.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

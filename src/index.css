@@ -1,0 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import 'tailwindcss';
+
+@layer components {
+  .field { @apply mt-2 block min-h-12 w-full rounded-xl border border-[#b9cfc3] bg-white px-3 text-[#1f2a30]; }
+  .pond-photo { background: linear-gradient(90deg,#073b43 0%,#0a4048d9 43%,#0a40486b 100%), url('/pond.png') center 53% / cover, #0f4c5c; }
+  .map-art { background: repeating-radial-gradient(ellipse at 65% 130%,#d6eae1 0 12px,#e8f1e5 13px 26px); }
+  .screen { animation: appear .26s ease-out both; }
+  .ripple { animation: ripple 2.8s infinite; }
+  .voice-bar { animation: wave .65s ease-in-out infinite alternate; }
+  .scan-line { animation: scan .9s ease-in-out infinite alternate; }
+}
+@keyframes appear { from { opacity: .65; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes ripple { 0%,100% { box-shadow: 0 0 0 0 #2fa28b55; } 65% { box-shadow: 0 0 0 12px #2fa28b00; } }
+@keyframes wave { from { transform: scaleY(.35); } to { transform: scaleY(1.1); } }
+@keyframes scan { to { top: 86%; } }
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  [lang='bn'] { font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif; }
+  button:not(:disabled), summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
